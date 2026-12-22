@@ -1,0 +1,21 @@
+const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open('app-v1').then(c=>c.addAll(SHELL)));self.skipWaiting();});
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{
+  const r=e.request,u=new URL(r.url);
+  if(r.method==='POST'&&u.pathname.endsWith('/share-target')){
+    e.respondWith((async()=>{
+      const f=(await r.formData()).get('image');
+      if(f){const c=await caches.open('shared');await c.put(new URL('shared-image',self.registration.scope).href,new Response(f));}
+      return Response.redirect(new URL('./?shared=1',self.registration.scope).href,303);
+    })());
+    return;
+  }
+  if(r.method!=='GET')return;
+  const same=u.origin===location.origin;
+  if(!same&&u.hostname!=='cdn.jsdelivr.net'&&u.hostname!=='tessdata.projectnaptha.com')return;
+  const save=res=>{if(res.ok){const cp=res.clone();caches.open('run-v1').then(c=>c.put(r,cp));}return res;};
+  e.respondWith(same
+    ?fetch(r).then(save).catch(()=>caches.match(r,{ignoreSearch:true}))
+    :caches.match(r).then(h=>h||fetch(r).then(save)));
+});
