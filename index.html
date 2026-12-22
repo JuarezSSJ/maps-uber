@@ -294,7 +294,7 @@ function loadShared(){
 }
 // ===== Acesso (planilha do Google) =====
 // Cole aqui a URL do Apps Script (termina em /exec). Enquanto não trocar, o app abre sem login.
-const API_URL='COLE_AQUI_A_URL_DO_APPS_SCRIPT';
+const API_URL='https://script.google.com/macros/s/AKfycbzaQrj03gdn7kwh_hAVtT7yLkUhRPCNTITGmWIhWopzY2LtXqpd-EjkTmtGul-wDPrY/exec';
 const DAY=864e5,GRACE=2*DAY,GATE=!API_URL.includes('COLE_AQUI');
 const store={
   get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
