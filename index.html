@@ -14,7 +14,8 @@
 html{background:var(--bg)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
 main{max-width:560px;margin:0 auto}
-h1{font-size:1.4rem;font-weight:800;letter-spacing:-.01em;margin:4px 0 12px}
+h1{font-size:1.4rem;font-weight:800;letter-spacing:-.01em;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+h1 .logo{width:28px;height:28px;border-radius:6px;flex:none}
 h2{font-size:1.05rem;font-weight:700;margin:0 0 10px}
 #st{min-height:1.5em;margin:0 0 10px;color:var(--mute)}
 #st.err{color:#FF8A80}
@@ -81,7 +82,7 @@ pre{white-space:pre-wrap;word-break:break-word;color:var(--mute);font-size:.8rem
 </head>
 <body>
 <main id="login" hidden>
-<h1>Corrida no Mapa</h1>
+<h1><img src="icon-192-v2.png" alt="" class="logo"> Corrida no Mapa</h1>
 <form id="lform" class="spot pick">
   <h2>Entrar</h2>
   <label class="min">Login<input id="lg" type="text" autocapitalize="none" autocomplete="username"></label>
@@ -91,7 +92,7 @@ pre{white-space:pre-wrap;word-break:break-word;color:var(--mute);font-size:.8rem
 </form>
 </main>
 <main id="app" hidden>
-<h1>Corrida no Mapa</h1>
+<h1><img src="icon-192-v2.png" alt="" class="logo"> Corrida no Mapa</h1>
 <p id="st" role="status"></p>
 <progress id="bar" max="1" value="0"></progress>
 <p class="empty" id="empty">Envie o print da corrida.</p>
